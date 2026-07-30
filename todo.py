@@ -29,12 +29,16 @@ def save_tasks(tasks):
 
 
 def add_task(description):
-    # NOTE: no validation yet on empty/whitespace-only descriptions.
-    # See open issue: "Add input validation to the add command".
+    description = description.strip()
+    if not description:
+        print("Task description cannot be empty.")
+        return False
+
     tasks = load_tasks()
     tasks.append({"description": description, "done": False})
     save_tasks(tasks)
     print(f"Added task: {description}")
+    return True
 
 
 def list_tasks():
@@ -77,7 +81,8 @@ def main():
     command = sys.argv[1]
 
     if command == "add" and len(sys.argv) >= 3:
-        add_task(" ".join(sys.argv[2:]))
+        if not add_task(" ".join(sys.argv[2:])):
+            sys.exit(1)
     elif command == "list":
         list_tasks()
     elif command == "done" and len(sys.argv) == 3:
